@@ -24,6 +24,21 @@ for (const file of files) {
 
 for (const file of files) {
   const text = await readText(file);
+
+  // 链接目标里出现空白，Markdown 会把它截断在第一个空格处，整条链接渲染成
+  // 字面文本。markdownLinks 的 `[^)\s]+` 遇空格即停，正好会漏掉这类链接，
+  // 所以这里单独扫一遍。
+  const lines = text.split("\n");
+  lines.forEach((line, index) => {
+    for (const match of line.matchAll(/\]\(([^)]*)\)/g)) {
+      if (/\s/.test(match[1])) {
+        problems.push(
+          `${file}:${index + 1}: 链接目标含空白「${match[1]}」，渲染时会断开 — 锚点应使用标题 slug（如 #绑定binding契约）`,
+        );
+      }
+    }
+  });
+
   for (const rawTarget of markdownLinks(text)) {
     const target = rawTarget.replace(/^<|>$/g, "");
     if (/^(https?:|mailto:)/.test(target)) continue;

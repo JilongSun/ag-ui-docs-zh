@@ -605,7 +605,7 @@ sequenceDiagram
 | `THINKING_TEXT_MESSAGE_CONTENT` | `REASONING_MESSAGE_CONTENT` |
 | `THINKING_TEXT_MESSAGE_END`     | `REASONING_MESSAGE_END`     |
 
-详细的迁移指引见[推理迁移](reasoning.md#从-thinking-事件 event 迁移)。
+详细的迁移指引见[推理迁移](reasoning.md#从-thinking-事件event迁移)。
 
 ## 草案事件（event）
 

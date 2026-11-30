@@ -89,6 +89,8 @@
 
 锚点不要手改：译文里统一保留英文原锚点（如 `#frontend-tools`），保存后运行 `npm run remap-anchors`，脚本会按标题顺序把锚点映射成译文标题生成的 slug（如 `#前端工具frontend-tools`）。CI 会校验锚点确实存在于目标文件。
 
+**链接目标里不能有空白。** `[文字](a.md#绑定 binding 契约)` 会被 Markdown 截断在第一个空格，整条链接渲染成字面文本。锚点一律用 slug 形式（空格换成 `-` 后去掉标点，如 `#绑定binding契约`），`check-links` 会直接报错。
+
 ## 七、frontmatter
 
 只保留两个键，值译成中文，键名不变：

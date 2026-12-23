@@ -52,7 +52,7 @@ CI 在每次 push 与 PR 上跑同一组检查，并要求上游哈希与锁文�
 
 ## 上游变更监视
 
-[upstream-watch](./.github/workflows/upstream-watch.yml) 每周一 09:00（北京时间）跑一次，对比基线与上游 `main`：
+[upstream-watch](./.github/workflows/upstream-watch.yml) 隔周周一 09:00（北京时间）跑一次，对比基线与上游 `main`：
 
 | 判定 | 触发条件 | 通知 |
 | --- | --- | --- |

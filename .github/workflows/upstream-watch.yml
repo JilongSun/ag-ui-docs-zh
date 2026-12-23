@@ -2,7 +2,7 @@ name: upstream-watch
 
 on:
   schedule:
-    # 每周一 01:00 UTC（北京时间 09:00）
+    # 每周一 01:00 UTC（北京时间 09:00）；cron 表达不了「隔周」，由 gate 按 14 天周期放行一半
     - cron: "0 1 * * 1"
   workflow_dispatch:
     inputs:
@@ -19,7 +19,27 @@ env:
   TITLE: 上游文档变更待处理
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - id: check
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          week=$(( $(date -u +%s) / 604800 ))
+          if [ $((week % 2)) -eq 0 ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   watch:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

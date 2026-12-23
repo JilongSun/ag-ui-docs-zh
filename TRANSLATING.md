@@ -122,7 +122,7 @@ node scripts/audit-terms.mjs     # 标注是否出自白名单、每页一次、
 
 只跟随上游**大版本与小版本**（例如 1.0 → 1.1），不跟随每次 commit 与 patch。每次同步在 README 里更新「对应上游 commit」，并打形如 `v1.0.0-zh.1` 的标签。
 
-发布判定以协议 tag `ag-ui-protocol@X.Y.Z` 为准，只跟 major 与 minor；patch 不跟随。上游变化由每周的 [upstream-watch](./.github/workflows/upstream-watch.yml) 汇总成 issue。收到 issue 后：
+发布判定以协议 tag `ag-ui-protocol@X.Y.Z` 为准，只跟 major 与 minor；patch 不跟随。上游变化由隔周运行的 [upstream-watch](./.github/workflows/upstream-watch.yml) 汇总成 issue。收到 issue 后：
 
 1. 只处理 issue 里列出的**已译页面**；`draft/` 与未翻译区域的条目忽略。
 2. 判断是措辞微调还是语义变化——只有语义变化才动译文。
